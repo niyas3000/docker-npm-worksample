@@ -1,6 +1,3 @@
-
-version: "3.9"
-
 services:
   ecochmanagerserver:
     build: ./server
@@ -8,13 +5,13 @@ services:
     restart: unless-stopped
     env_file:
       - ./server/.env
-    networks: [npm]
+    networks: [ npm ]
     expose:
       - "3000"
     ports:
-      - "3000:3000"   # optional for local testing
+      - "3000:3000" # optional for local testing
     healthcheck:
-      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3000/health"]
+      test: [ "CMD", "wget", "-qO-", "http://127.0.0.1:3000/health" ]
       interval: 10s
       timeout: 3s
       retries: 10
@@ -23,11 +20,11 @@ services:
     build: ./ui
     container_name: ecochmanagerui
     restart: unless-stopped
-    networks: [npm]
+    networks: [ npm ]
     expose:
       - "80"
     ports:
-      - "8080:80"     # local demo: http://localhost:8080
+      - "8080:80" # local demo: http://localhost:8080
 
 networks:
   npm:
